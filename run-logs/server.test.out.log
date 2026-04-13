@@ -1,0 +1,9 @@
+Chat server starting on port 5000...
+Server started. Waiting for clients...
+Client connected: /127.0.0.1:50258
+Client connected: /127.0.0.1:50259
+[SERVER] Alice joined the chat.
+[SERVER] Bob joined the chat.
+[Alice] Hello Bob
+[SERVER] Bob left the chat.
+[SERVER] Alice left the chat.

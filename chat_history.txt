@@ -1,0 +1,47 @@
+[00:34] [SERVER] harsh joined the chat.
+[00:34] [SERVER] Commands: /dm <username> <message>, /quit
+[00:34] [SERVER] naman joined the chat.
+[00:34] [SERVER] Commands: /dm <username> <message>, /quit
+[00:34] [naman] hi
+[00:34] [naman] hi'
+[00:34] [harsh] hey
+[00:35] [SERVER] harsh left the chat.
+[00:35] [SERVER] naman left the chat.
+[00:38] [SERVER] harsh joined the chat.
+[00:38] [SERVER] Commands: /dm <username> <message>, /quit
+[00:38] [SERVER] naman joined the chat.
+[00:38] [SERVER] Commands: /dm <username> <message>, /quit
+[00:38] [harsh] hi
+[00:38] [naman] hi
+[00:39] [SERVER] harsh left the chat.
+[01:04] [SERVER] xc joined the chat.
+[01:04] [SERVER] Commands: /dm <username> <message>, /quit
+[01:04] [SERVER] xc left the chat.
+[12:35] [SERVER] naman joined the chat.
+[12:35] [SERVER] Commands: /dm <username> <message>, /quit
+[12:35] [SERVER] harsh joined the chat.
+[12:35] [SERVER] Commands: /dm <username> <message>, /quit
+[12:35] [harsh] hi
+[12:36] [naman] hi
+[12:36] [SERVER] naman left the chat.
+[12:36] [SERVER] harsh left the chat.
+[12:38] [SERVER] naman joined the chat.
+[12:38] [SERVER] Commands: /dm <username> <message>, /quit
+[12:38] [SERVER] harsh joined the chat.
+[12:38] [SERVER] Commands: /dm <username> <message>, /quit
+[12:39] [SERVER] User '<naman>' not found.
+[12:39] [DM from harsh] hi
+[12:39] [DM to naman] hi
+[12:39] [SERVER] naman left the chat.
+[12:39] [SERVER] harsh left the chat.
+[12:53] [SERVER] harsh joined the chat.
+[12:53] [SERVER] Commands: /dm <username> <message>, /quit
+[12:53] [SERVER] naman joined the chat.
+[12:53] [SERVER] Commands: /dm <username> <message>, /quit
+[12:53] [harsh] hi
+[12:53] [DM from harsh] hi
+[12:53] [DM to naman] hi
+[12:53] [DM from naman] ji
+[12:53] [DM to harsh] ji
+[12:53] [SERVER] naman left the chat.
+[12:53] [SERVER] harsh left the chat.
