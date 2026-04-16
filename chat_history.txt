@@ -45,3 +45,27 @@
 [12:53] [DM to harsh] ji
 [12:53] [SERVER] naman left the chat.
 [12:53] [SERVER] harsh left the chat.
+[23:07] [SERVER] rohan joined the chat.
+[23:07] [SERVER] Commands: /dm <username> <message>, /quit
+[23:08] [SERVER] naman joined the chat.
+[23:08] [SERVER] Commands: /dm <username> <message>, /quit
+[23:08] [naman] hi
+[23:08] [rohan] hi
+[23:08] [DM from naman] teri mkc
+[23:08] [DM to rohan] teri mkc
+[23:08] [SERVER] naman left the chat.
+[23:08] [SERVER] rohan left the chat.
+[00:02] [SERVER] rohan joined the chat.
+[00:02] [SERVER] Commands: /dm <username> <message>, /quit
+[00:02] [SERVER] yash joined the chat.
+[00:02] [SERVER] Commands: /dm <username> <message>, /quit
+[00:08] [SERVER] yash joined the chat.
+[00:08] [SERVER] Commands: /dm <username> <message>, /quit
+[00:08] [SERVER] rohan joined the chat.
+[00:08] [SERVER] Commands: /dm <username> <message>, /quit
+[00:11] [SERVER] yash joined the chat.
+[00:11] [SERVER] Commands: /dm <username> <message>, /quit
+[00:11] [SERVER] naman joined the chat.
+[00:11] [SERVER] Commands: /dm <username> <message>, /quit
+[00:11] [SERVER] naman left the chat.
+[00:12] [SERVER] yash left the chat.

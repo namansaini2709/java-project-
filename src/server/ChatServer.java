@@ -2,6 +2,8 @@ package server;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.time.LocalTime;
@@ -18,18 +20,24 @@ import util.ChatLogger;
 
 public class ChatServer {
     public static final int PORT = 5000;
+    public static final int FILE_PORT = 5001;
     private static final int MAX_CLIENTS = 100;
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
 
     private static final List<PrintWriter> CLIENT_WRITERS = new CopyOnWriteArrayList<>();
     private static final Map<String, ClientConnection> USER_CONNECTIONS = new ConcurrentHashMap<>();
+    private static final List<Socket> FILE_CLIENT_SOCKETS = new CopyOnWriteArrayList<>();
     private static final ExecutorService THREAD_POOL = Executors.newFixedThreadPool(MAX_CLIENTS);
 
     public static void main(String[] args) {
-        System.out.println("Chat server starting on port " + PORT + "...");
+        System.out.println("Chat server starting...");
+
+        // Start file server thread
+        new Thread(ChatServer::startFileServer, "file-server-thread").start();
 
         try (ServerSocket serverSocket = new ServerSocket(PORT)) {
-            System.out.println("Server started. Waiting for clients...");
+            System.out.println("Message server started on port " + PORT);
+            System.out.println("Waiting for clients...");
 
             while (true) {
                 Socket clientSocket = serverSocket.accept();
@@ -40,6 +48,52 @@ public class ChatServer {
             System.err.println("Server error: " + e.getMessage());
         } finally {
             THREAD_POOL.shutdown();
+        }
+    }
+
+    private static void startFileServer() {
+        try (ServerSocket fileServerSocket = new ServerSocket(FILE_PORT)) {
+            System.out.println("File server started on port " + FILE_PORT);
+            while (true) {
+                Socket fileSocket = fileServerSocket.accept();
+                FILE_CLIENT_SOCKETS.add(fileSocket);
+                THREAD_POOL.execute(() -> handleFileRelay(fileSocket));
+            }
+        } catch (IOException e) {
+            System.err.println("File server error: " + e.getMessage());
+        }
+    }
+
+    private static void handleFileRelay(Socket senderSocket) {
+        try {
+            DataInputStream dis = new DataInputStream(senderSocket.getInputStream());
+            while (true) {
+                String fileName = dis.readUTF();
+                long fileSize = dis.readLong();
+                
+                // Read file into memory (simplified for now, ideally stream it)
+                byte[] fileData = new byte[(int) fileSize];
+                dis.readFully(fileData);
+
+                System.out.println("Relaying file: " + fileName + " (" + fileSize + " bytes)");
+
+                // Broadcast to all other file sockets
+                for (Socket recipientSocket : FILE_CLIENT_SOCKETS) {
+                    if (recipientSocket != senderSocket && !recipientSocket.isClosed()) {
+                        try {
+                            DataOutputStream dos = new DataOutputStream(recipientSocket.getOutputStream());
+                            dos.writeUTF(fileName);
+                            dos.writeLong(fileSize);
+                            dos.write(fileData);
+                            dos.flush();
+                        } catch (IOException e) {
+                            FILE_CLIENT_SOCKETS.remove(recipientSocket);
+                        }
+                    }
+                }
+            }
+        } catch (IOException e) {
+            FILE_CLIENT_SOCKETS.remove(senderSocket);
         }
     }
 
